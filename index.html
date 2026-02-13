@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Alshuu 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+html,body{
+margin:0;
+padding:0;
+height:100%;
+width:100%;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:#f3e8ff;
+}
+
+/* Page Layout */
+.page{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+transition:0.8s ease;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+/* OPEN PAGE */
+#openPage{
+background:linear-gradient(135deg,#f3e8ff,#e0ccff,#d1b3ff);
+color:#4b0082;
+}
+
+#openBtn{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#9370db;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+/* PROPOSAL PAGE */
+#proposal{
+background:#f5edff;
+color:#4b0082;
+overflow:hidden;
+}
+
+#proposal h1{
+font-size:28px;
+margin-bottom:40px;
+}
+
+button{
+padding:12px 30px;
+border:none;
+border-radius:30px;
+margin:10px;
+cursor:pointer;
+}
+
+#yesBtn{background:#9370db;color:white;}
+#noBtn{background:white;color:#4b0082;}
+
+/* Floating Hearts */
+.love{
+position:absolute;
+color:#ba55d3;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.7;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* CELEBRATION */
+#celebration{
+background:linear-gradient(135deg,#f3e8ff,#d8bfff);
+overflow:hidden;
+position:absolute;
+}
+
+.centerWrap{
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:center;
+z-index:2;
+}
+
+/* OMG */
+#omg{
+position:top;
+top:-45px;
+font-size:50px;
+font-weight:800;
+color:#ba55d3;
+opacity:0;
+transform:scale(0.5);
+}
+
+/* GIF */
+#gif{
+width:260px;
+border-radius:15px;
+opacity:0;
+transform:scale(0.8);
+}
+
+/* LUV */
+#luv{
+margin-top:15px;
+font-size:50px;
+font-weight:600;
+color:#ba55d3;
+opacity:0;
+transform:translateY(20px);
+}
+
+/* Animations */
+.showOmg{animation:pop 1s forwards;}
+.showGif{animation:zoom 1.2s forwards;}
+.showLuv{animation:slide 1s forwards 0.5s;}
+
+@keyframes pop{to{opacity:1;transform:scale(1);}}
+@keyframes zoom{to{opacity:1;transform:scale(1);}}
+@keyframes slide{to{opacity:1;transform:translateY(0);}}
+
+/* Fireworks */
+canvas{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPEN -->
+<div id="openPage" class="page">
+<h2>Something Special for you alshuu🌝💜</h2>
+<button id="openBtn">Open</button>
+</div>
+
+<!-- PROPOSAL -->
+<div id="proposal" class="page hidden">
+<h1>Alshuu Will You Be My Valentine🥹💜?</h1>
+<div>
+<button id="yesBtn">YES</button>
+<button id="noBtn">NO</button>
+</div>
+</div>
+
+<!-- CELEBRATION -->
+<div id="celebration" class="page hidden">
+<canvas id="fireworks"></canvas>
+<div class="centerWrap">
+<div id="omg">omggg alshuu said yess😭💜</div>
+<img id="gif" src="celebration.gif">
+<div id="luv">Luv uhh alshuu😙💜</div>
+</div>
+</div>
+
+<audio id="music" src="song.mp3" loop></audio>
+
+<script>
+const openBtn=document.getElementById("openBtn");
+const proposal=document.getElementById("proposal");
+const openPage=document.getElementById("openPage");
+const celebration=document.getElementById("celebration");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const music=document.getElementById("music");
+
+const gif=document.getElementById("gif");
+const omg=document.getElementById("omg");
+const luv=document.getElementById("luv");
+
+/* Floating Hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="love";
+heart.innerHTML="💜";
+heart.style.left=Math.random()*100+"vw";
+proposal.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* Open */
+openBtn.onclick=()=>{
+openPage.classList.add("hidden");
+proposal.classList.remove("hidden");
+music.play();
+};
+
+/* YES */
+yesBtn.onclick=()=>{
+proposal.classList.add("hidden");
+celebration.classList.remove("hidden");
+
+setTimeout(()=>{
+omg.classList.add("showOmg");
+gif.classList.add("showGif");
+luv.classList.add("showLuv");
+},200);
+
+startFireworks();
+};
+
+/* NO escape */
+noBtn.onmouseover=()=>{
+noBtn.style.position="absolute";
+noBtn.style.left=Math.random()*70+"%";
+noBtn.style.top=Math.random()*70+"%";
+};
+
+/* Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+const colors=["gold","#ff69b4","#dda0dd","#ffffff","#ba55d3"];
+
+function createFirework(side){
+let x= side==="left"? 60 : canvas.width-60;
+let y=Math.random()*canvas.height;
+
+for(let i=0;i<350;i++){
+particles.push({
+x:x,
+y:y,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*9+3,
+color:colors[Math.floor(Math.random()*colors.length)]
+});
+}
+}
+
+function animate(){
+requestAnimationFrame(animate);
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,i)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.speed*=0.95;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,2,0,2*Math.PI);
+ctx.fillStyle=p.color;
+ctx.fill();
+
+if(p.speed<0.5) particles.splice(i,1);
+});
+}
+animate();
+
+function startFireworks(){
+setInterval(()=>{
+createFirework("left");
+createFirework("right");
+},300);
+}
+</script>
+
+</body>
+</html>
